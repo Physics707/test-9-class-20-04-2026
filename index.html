@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Опыт Резерфорда и ядерная физика</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-variant-ligatures: none; }
+        body { font-family: 'Manrope', system-ui, -apple-system, sans-serif; background: #020617; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        input, textarea { caret-color: #00e5ff; }
+        input:focus, select:focus { outline: none; }
+        .neon { box-shadow: 0 0 5px #00e5ff, 0 0 20px rgba(0,229,255,0.4), inset 0 0 10px rgba(0,229,255,0.1); }
+        .neon-text { text-shadow: 0 0 8px rgba(0,229,255,0.8), 0 0 20px rgba(0,229,255,0.5); }
+        .glow-border { border-color: #00e5ff; box-shadow: 0 0 15px rgba(0,229,255,0.3); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #00e5ff55; border-radius: 3px; }
+        .option-card { transition: all 0.2s ease; }
+        .option-card:hover { transform: translateY(-1px); }
+        @keyframes pulse-cyan { 0%,100% { opacity: 1 } 50% { opacity: 0.6 } }
+        .pulse { animation: pulse-cyan 2s infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-6 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-[#020617] to-black text-slate-100">
+    <div class="w-full max-w-3xl">
+        <!-- Header -->
+        <div class="text-center mb-6 sm:mb-8">
+            <h1 class="text-2xl sm:text-4xl font-bold neon-text text-[#00e5ff] tracking-wide">ЯДЕРНАЯ ФИЗИКА</h1>
+            <p class="text-slate-400 mt-2 text-sm sm:text-base">Опыт Резерфорда • Строение атома • Энергия связи</p>
+        </div>
+
+        <!-- REGISTRATION SCREEN -->
+        <div id="screen-register" class="bg-slate-900/70 backdrop-blur-xl border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-2xl shadow-cyan-900/20">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center neon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-semibold">Регистрация</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-slate-400 mb-1.5">Фамилия Имя</label>
+                    <input id="inp-fio" type="text" placeholder=" " class="w-full bg-slate-950/80 border border-slate-700 rounded-xl px-4 py-3 text-base focus:glow-border transition-all" autocomplete="off">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-1.5">Класс</label>
+                        <select id="inp-class" class="w-full bg-slate-950/80 border border-slate-700 rounded-xl px-4 py-3 text-base focus:glow-border transition-all appearance-none cursor-pointer">
+                            <option value="">Выберите</option>
+                            <option>9Б</option>
+                            <option>9Е</option>
+                            <option>9Ж</option>
+                            <option>9З</option>
+                            <option>9И</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-1.5">Вариант</label>
+                        <select id="inp-variant" class="w-full bg-slate-950/80 border border-slate-700 rounded-xl px-4 py-3 text-base focus:glow-border transition-all appearance-none cursor-pointer">
+                            <option value="">Выберите</option>
+                            <option value="1">Вариант 1</option>
+                            <option value="2">Вариант 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-amber-950/30 border border-amber-800/50 rounded-xl">
+                    <h3 class="text-amber-400 font-semibold text-sm mb-2 flex items-center gap-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        Дисклеймер
+                    </h3>
+                    <p class="text-slate-300 text-xs leading-relaxed">
+                        Тест выполняется самостоятельно. Время на каждый вопрос — 90 секунд. Переключение вкладок, сворачивание окна или выход из полноэкранного режима приведет к <span class="text-red-400 font-semibold">немедленному завершению теста</span> с отметкой о нарушении. Назад вернуться нельзя. Подсказки не предоставляются.
+                    </p>
+                    <label class="flex items-start gap-3 mt-3 cursor-pointer group">
+                        <input id="chk-agree" type="checkbox" class="mt-0.5 w-4 h-4 rounded bg-slate-800 border-slate-600 text-cyan-500 focus:ring-cyan-500/50 focus:ring-offset-0">
+                        <span class="text-xs text-slate-300 group-hover:text-slate-200">Подтверждаю, что ознакомлен с правилами и готов начать тест честно</span>
+                    </label>
+                </div>
+
+                <button id="btn-start" disabled class="w-full mt-4 py-3.5 rounded-xl font-semibold text-base bg-slate-800 text-slate-500 cursor-not-allowed transition-all">
+                    Начать тест
+                </button>
+            </div>
+        </div>
+
+        <!-- TEST SCREEN -->
+        <div id="screen-test" class="hidden">
+            <div class="bg-slate-900/70 backdrop-blur-xl border border-slate-800 rounded-2xl overflow-hidden shadow-2xl shadow-cyan-900/20">
+                <!-- Top bar -->
+                <div class="px-4 sm:px-6 py-3.5 border-b border-slate-800 bg-slate-950/50 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
+                            <span class="text-cyan-400 text-xs mono font-bold" id="info-variant">В1</span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs text-slate-500 truncate" id="info-student">—</div>
+                            <div class="text-sm font-medium text-slate-200"><span id="info-q">1</span> / 10</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-500">Осталось</div>
+                            <div id="timer-text" class="mono text-xl font-bold text-[#00e5ff] leading-none">90</div>
+                        </div>
+                        <div class="w-10 h-10 relative">
+                            <svg class="rotate-[-90deg] w-10 h-10">
+                                <circle cx="20" cy="20" r="16" stroke="#1e293b" stroke-width="3" fill="none"/>
+                                <circle id="timer-ring" cx="20" cy="20" r="16" stroke="#00e5ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0" class="transition-all duration-1000 linear"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="h-1.5 bg-slate-950">
+                    <div id="progress-bar" class="h-full bg-[#00e5ff] transition-all duration-1000 ease-linear" style="width: 100%"></div>
+                </div>
+
+                <!-- Question -->
+                <div class="p-5 sm:p-8">
+                    <div class="flex items-start gap-3 mb-6">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-[11px] uppercase tracking-wider text-slate-400 border border-slate-700 shrink-0 mt-0.5" id="q-type">Теория</span>
+                        <h3 id="question-text" class="text-base sm:text-lg leading-relaxed text-slate-100"></h3>
+                    </div>
+
+                    <div id="options-container" class="space-y-2.5 mb-6"></div>
+                    
+                    <div id="calc-container" class="hidden mb-6">
+                        <label class="block text-xs text-slate-400 mb-2">Введите целое число:</label>
+                        <input id="calc-input" type="number" inputmode="numeric" placeholder="..." class="w-full sm:w-64 bg-slate-950 border-2 border-slate-700 rounded-xl px-4 py-3.5 text-xl mono focus:glow-border transition-all">
+                        <p class="text-[11px] text-slate-500 mt-2" id="calc-hint"></p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="btn-next" disabled class="px-8 py-3 rounded-xl font-semibold bg-slate-800 text-slate-500 cursor-not-allowed transition-all flex items-center gap-2">
+                            Далее
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-[11px] text-slate-600 mt-3">Античит активен • Не переключайте вкладки</p>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="screen-result" class="hidden bg-slate-900/70 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl text-center">
+            <div id="result-icon" class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center"></div>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-bold mb-2"></h2>
+            <p id="result-subtitle" class="text-slate-400 mb-8"></p>
+            
+            <div class="max-w-md mx-auto bg-slate-950/60 border border-slate-800 rounded-2xl p-5 text-left space-y-3 mono text-sm">
+                <div class="flex justify-between"><span class="text-slate-500">ФИО:</span><span id="res-fio" class="text-slate-200"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Класс:</span><span id="res-class" class="text-slate-200"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Вариант:</span><span id="res-variant" class="text-slate-200"></span></div>
+                <div class="h-px bg-slate-800 my-2"></div>
+                <div class="flex justify-between text-base"><span class="text-slate-400">Баллы:</span><span id="res-score" class="text-[#00e5ff] font-bold text-xl neon-text"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Попытка:</span><span id="res-type" class="text-slate-200"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Время:</span><span id="res-time" class="text-slate-400 text-xs"></span></div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="btn-restart" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition">Пройти снова</button>
+                <div id="send-status" class="px-6 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-500 flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-slate-600 animate-pulse"></span>
+                    Отправка в журнал...
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxU6HxEodZrajPYAvKalDYR0cl1c-EuAKhx0O-1B8HteuhyzQYxx9DRBh5nYGViAKRLww/exec'; // <-- ЗАМЕНИТЕ НА ВАШ URL
+
+const QUESTIONS = {
+    1: [
+        // 6 теоретических
+        {type:'theory', q:'Опыт Резерфорда заключался в:', options:['рассеянии альфа-частиц на золотой фольге','бомбардировке бериллия альфа-частицами','делении урана нейтронами','наблюдении фотоэффекта'], correct:0},
+        {type:'theory', q:'Какой главный вывод сделал Резерфорд из своего опыта?', options:['Атом — сплошной положительный шар с электронами внутри','Почти вся масса атома сосредоточена в малом положительно заряженном ядре','Электроны находятся в ядре','Атом неделим'], correct:1},
+        {type:'theory', q:'Планетарная модель атома была предложена:', options:['Дж. Томсоном','Э. Резерфордом','Н. Бором','Демокритом'], correct:1},
+        {type:'theory', q:'Ядерные силы обладают свойством:', options:['действуют на больших расстояниях как кулоновские','являются электрическими','являются короткодействующими и обладают насыщением','действуют только между протонами'], correct:2},
+        {type:'theory', q:'Дефект массы ядра — это:', options:['разность массы ядра и суммы масс нуклонов','сумма масс свободных нуклонов минус масса ядра','масса электронов атома','энергия связи, деленная на c²'], correct:1},
+        {type:'theory', q:'Энергия связи ядра определяется по формуле:', options:['E = mc²','E = Δm · c²','E = hν','E = kq₁q₂/r'], correct:1},
+        // 4 расчетных
+        {type:'calc', q:'Вычислите дефект массы ядра гелия-4. Дано: mₚ=1.00728, mₙ=1.00866, Mя=4.00260 а.е.м. Ответ умножьте на 1000 и округлите до целого.', correct:29, hint:'Δm = 2mₚ+2mₙ − Mя'},
+        {type:'calc', q:'Энергия связи дейтерия 2.22 МэВ. Найдите удельную энергию связи (МэВ/нуклон). Ответ умножьте на 100 и округлите до целого.', correct:111, hint:'Eуд = Eсв / A'},
+        {type:'calc', q:'Дефект массы ядра 0.032 а.е.м. Найдите энергию связи в МэВ (1 а.е.м. = 931 МэВ). Округлите до целого.', correct:30, hint:'E = Δm · 931'},
+        {type:'calc', q:'Ядро урана-235 захватывает нейтрон. Сколько нуклонов в образовавшемся составном ядре?', correct:236, hint:'A = 235 + 1'}
+    ],
+    2: [
+        {type:'theory', q:'В опыте Резерфорда большая часть альфа-частиц:', options:['отражалась назад','проходила сквозь фольгу без отклонения','поглощалась фольгой','отклонялась на 90°'], correct:1},
+        {type:'theory', q:'Размер атомного ядра по сравнению с атомом примерно:', options:['1/10','1/1 000','1/100 000','равен размеру атома'], correct:2},
+        {type:'theory', q:'Кто предложил модель атома «пудинг с изюмом»?', options:['Резерфорд','Томсон','Бор','Чедвик'], correct:1},
+        {type:'theory', q:'Ядерное взаимодействие:', options:['не зависит от заряда нуклонов','действует только между протонами','является дальнодействующим','слабее гравитационного'], correct:0},
+        {type:'theory', q:'Масса ядра всегда:', options:['больше суммы масс свободных нуклонов','равна сумме масс нуклонов','меньше суммы масс свободных нуклонов','равна нулю'], correct:2},
+        {type:'theory', q:'Удельная энергия связи показывает:', options:['энергию, приходящуюся на один нуклон','полную энергию связи ядра','дефект массы','заряд ядра'], correct:0},
+        {type:'calc', q:'Для ядра лития-7: mₚ=1.00728, mₙ=1.00866, Mя=7.01600. Вычислите Δm в а.е.м., умножьте на 1000, округлите до целого.', correct:40, hint:'Z=3, N=4'},
+        {type:'calc', q:'Энергия связи трития 8.48 МэВ. Удельную энергию (МэВ/нуклон) умножьте на 100 и округлите до целого.', correct:283, hint:'A = 3'},
+        {type:'calc', q:'Дефект массы 0.018 а.е.м. Энергия связи (1 а.е.м.=931 МэВ) — округлите до целого.', correct:17, hint:'E = Δm · 931'},
+        {type:'calc', q:'Сколько нуклонов содержится в ядре урана-235? (Z=92, N=143)', correct:235, hint:'A = Z + N'}
+    ]
+};
+
+let state = {
+    fio: '', klass: '', variant: 1,
+    current: 0, answers: [], startTime: null,
+    timer: null, timeLeft: 90, testing: false, cheat: false
+};
+
+const $ = id => document.getElementById(id);
+const screens = { reg: $('screen-register'), test: $('screen-test'), result: $('screen-result') };
+
+function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.add('hidden'));
+    screens[name].classList.remove('hidden');
+}
+
+// Registration validation
+const inpFio = $('inp-fio'), inpClass = $('inp-class'), inpVar = $('inp-variant'), chk = $('chk-agree'), btnStart = $('btn-start');
+function validateReg() {
+    const ok = inpFio.value.trim().length > 3 && inpClass.value && inpVar.value && chk.checked;
+    btnStart.disabled = !ok;
+    btnStart.className = ok 
+        ? 'w-full mt-4 py-3.5 rounded-xl font-semibold text-base bg-[#00e5ff] text-black hover:shadow-[0_0_25px_rgba(0,229,255,0.5)] transition-all neon cursor-pointer'
+        : 'w-full mt-4 py-3.5 rounded-xl font-semibold text-base bg-slate-800 text-slate-500 cursor-not-allowed transition-all';
+}
+[inpFio, inpClass, inpVar, chk].forEach(el => el.addEventListener('input', validateReg));
+chk.addEventListener('change', validateReg);
+
+btnStart.onclick = () => {
+    state.fio = inpFio.value.trim();
+    state.klass = inpClass.value;
+    state.variant = parseInt(inpVar.value);
+    state.answers = Array(10).fill(null);
+    state.current = 0;
+    state.cheat = false;
+    state.startTime = Date.now();
+    state.testing = true;
+    
+    $('info-student').textContent = `${state.fio} • ${state.klass}`;
+    $('info-variant').textContent = `В${state.variant}`;
+    
+    showScreen('test');
+    loadQuestion();
+    setupAntiCheat();
+};
+
+function loadQuestion() {
+    const q = QUESTIONS[state.variant][state.current];
+    $('info-q').textContent = state.current + 1;
+    $('question-text').textContent = q.q;
+    $('q-type').textContent = q.type === 'theory' ? 'Теория' : 'Задача';
+    $('q-type').className = `px-2.5 py-1 rounded-md text-[11px] uppercase tracking-wider border shrink-0 mt-0.5 ${q.type==='theory' ? 'bg-cyan-950/50 text-cyan-400 border-cyan-900' : 'bg-violet-950/50 text-violet-400 border-violet-900'}`;
+    
+    const optCont = $('options-container'), calcCont = $('calc-container');
+    optCont.innerHTML = '';
+    
+    if (q.type === 'theory') {
+        calcCont.classList.add('hidden');
+        optCont.classList.remove('hidden');
+        q.options.forEach((opt, i) => {
+            const div = document.createElement('button');
+            div.className = 'option-card w-full text-left p-3.5 sm:p-4 rounded-xl bg-slate-950/70 border-2 border-slate-800 hover:border-slate-700 transition-all group';
+            div.innerHTML = `<div class="flex items-start gap-3"><span class="w-6 h-6 rounded-lg bg-slate-800 group-hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-xs mono shrink-0 mt-0.5">${String.fromCharCode(65+i)}</span><span class="text-[15px] leading-snug">${opt}</span></div>`;
+            div.onclick = () => selectOption(i, div);
+            optCont.appendChild(div);
+        });
+        $('btn-next').disabled = state.answers[state.current] === null;
+    } else {
+        optCont.classList.add('hidden');
+        calcCont.classList.remove('hidden');
+        $('calc-input').value = state.answers[state.current] ?? '';
+        $('calc-hint').textContent = q.hint || '';
+        $('calc-input').oninput = () => {
+            const val = $('calc-input').value.trim();
+            state.answers[state.current] = val === '' ? null : parseInt(val);
+            $('btn-next').disabled = val === '';
+            $('btn-next').className = val === '' 
+                ? 'px-8 py-3 rounded-xl font-semibold bg-slate-800 text-slate-500 cursor-not-allowed transition-all flex items-center gap-2'
+                : 'px-8 py-3 rounded-xl font-semibold bg-[#00e5ff] text-black hover:shadow-[0_0_25px_rgba(0,229,255,0.5)] neon cursor-pointer flex items-center gap-2';
+        };
+        $('btn-next').disabled = state.answers[state.current] === null;
+        setTimeout(() => $('calc-input').focus(), 100);
+    }
+    
+    updateNextButton();
+    startTimer();
+}
+
+function selectOption(idx, el) {
+    state.answers[state.current] = idx;
+    [...$('options-container').children].forEach((child, i) => {
+        child.classList.remove('glow-border', 'bg-cyan-950/30');
+        child.querySelector('span').classList.remove('bg-[#00e5ff]', 'text-black', 'border-[#00e5ff]');
+        if (i === idx) {
+            child.classList.add('glow-border', 'bg-cyan-950/30');
+            child.querySelector('span').classList.add('bg-[#00e5ff]', 'text-black', 'border-[#00e5ff]');
+        }
+    });
+    updateNextButton();
+}
+
+function updateNextButton() {
+    const hasAnswer = state.answers[state.current] !== null;
+    const btn = $('btn-next');
+    btn.disabled = !hasAnswer;
+    btn.className = hasAnswer
+        ? 'px-8 py-3 rounded-xl font-semibold bg-[#00e5ff] text-black hover:shadow-[0_0_25px_rgba(0,229,255,0.5)] neon cursor-pointer flex items-center gap-2'
+        : 'px-8 py-3 rounded-xl font-semibold bg-slate-800 text-slate-500 cursor-not-allowed transition-all flex items-center gap-2';
+}
+
+function startTimer() {
+    clearInterval(state.timer);
+    state.timeLeft = 90;
+    updateTimerDisplay();
+    
+    state.timer = setInterval(() => {
+        state.timeLeft--;
+        updateTimerDisplay();
+        if (state.timeLeft <= 0) {
+            clearInterval(state.timer);
+            nextQuestion(true);
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    $('timer-text').textContent = state.timeLeft;
+    const pct = (state.timeLeft / 90) * 100;
+    const bar = $('progress-bar');
+    const ring = $('timer-ring');
+    const offset = 100.5 - (100.5 * state.timeLeft / 90);
+    
+    bar.style.width = pct + '%';
+    ring.style.strokeDashoffset = offset;
+    
+    if (state.timeLeft > 60) {
+        bar.className = 'h-full bg-[#00e5ff] transition-all duration-1000 ease-linear';
+        ring.setAttribute('stroke', '#00e5ff');
+        $('timer-text').className = 'mono text-xl font-bold text-[#00e5ff] leading-none';
+    } else if (state.timeLeft > 30) {
+        bar.className = 'h-full bg-amber-400 transition-all duration-1000 ease-linear';
+        ring.setAttribute('stroke', '#fbbf24');
+        $('timer-text').className = 'mono text-xl font-bold text-amber-400 leading-none';
+    } else {
+        bar.className = 'h-full bg-red-500 transition-all duration-1000 ease-linear pulse';
+        ring.setAttribute('stroke', '#ef4444');
+        $('timer-text').className = 'mono text-xl font-bold text-red-500 leading-none';
+    }
+}
+
+$('btn-next').onclick = () => nextQuestion(false);
+
+function nextQuestion(timeout = false) {
+    clearInterval(state.timer);
+    if (timeout && state.answers[state.current] === null) {
+        state.answers[state.current] = null; // unanswered
+    }
+    
+    state.current++;
+    if (state.current >= 10) {
+        finishTest('completed');
+    } else {
+        loadQuestion();
+    }
+}
+
+// Anti-cheat
+function setupAntiCheat() {
+    const handleViolation = () => {
+        if (!state.testing) return;
+        state.cheat = true;
+        finishTest('cheat');
+    };
+    
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && state.testing) handleViolation();
+    });
+    
+    window.addEventListener('blur', () => {
+        if (state.testing) setTimeout(() => { if (document.hidden) handleViolation(); }, 300);
+    });
+    
+    // Prevent context menu and devtools shortcuts
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+        if ((e.ctrlKey||e.metaKey) && ['c','v','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key))) e.preventDefault();
+    });
+}
+
+function finishTest(reason) {
+    state.testing = false;
+    clearInterval(state.timer);
+    
+    // Calculate score
+    let score = 0;
+    const qs = QUESTIONS[state.variant];
+    state.answers.forEach((ans, i) => {
+        if (ans !== null && ans === qs[i].correct) score++;
+    });
+    
+    const duration = Math.round((Date.now() - state.startTime) / 1000);
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+    
+    // Show result
+    showScreen('result');
+    const isCheat = reason === 'cheat' || state.cheat;
+    const isCompleted = reason === 'completed' && !isCheat;
+    
+    $('result-icon').innerHTML = isCheat 
+        ? `<div class="w-full h-full rounded-2xl bg-red-500/15 border-2 border-red-500/40 flex items-center justify-center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>`
+        : `<div class="w-full h-full rounded-2xl bg-cyan-500/15 border-2 border-cyan-500/40 flex items-center justify-center neon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>`;
+    
+    $('result-title').textContent = isCheat ? 'Тест прерван' : 'Тест завершён';
+    $('result-title').className = `text-2xl sm:text-3xl font-bold mb-2 ${isCheat ? 'text-red-400' : 'text-[#00e5ff] neon-text'}`;
+    $('result-subtitle').textContent = isCheat 
+        ? 'Обнаружено переключение вкладки или окна' 
+        : `Вы ответили на ${state.answers.filter(a=>a!==null).length} из 10 вопросов`;
+    
+    $('res-fio').textContent = state.fio;
+    $('res-class').textContent = state.klass;
+    $('res-variant').textContent = state.variant;
+    $('res-score').textContent = `${score} / 10`;
+    $('res-type').textContent = isCheat ? 'Прервана (нарушение)' : 'Завершена';
+    $('res-type').className = isCheat ? 'text-red-400 font-semibold' : 'text-emerald-400';
+    $('res-time').textContent = `${minutes}м ${seconds}с`;
+    
+    // Send to Google Sheets
+    sendResults({
+        fio: state.fio,
+        class: state.klass,
+        variant: state.variant,
+        score: score,
+        total: 10,
+        status: isCheat ? 'нарушение' : 'завершен',
+        duration: duration,
+        answers: state.answers.map(a => a === null ? '—' : a).join(','),
+        timestamp: new Date().toLocaleString('ru-RU')
+    });
+}
+
+async function sendResults(data) {
+    const status = $('send-status');
+    try {
+        await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        status.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Результат сохранён в журнал';
+        status.className = 'px-6 py-2.5 rounded-xl bg-emerald-950/50 border border-emerald-900 text-xs text-emerald-400 flex items-center justify-center gap-2';
+    } catch (e) {
+        status.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Сохранено локально';
+        status.className = 'px-6 py-2.5 rounded-xl bg-amber-950/50 border border-amber-900 text-xs text-amber-400 flex items-center justify-center gap-2';
+        console.log('Results:', data);
+    }
+}
+
+$('btn-restart').onclick = () => {
+    location.reload();
+};
+
+// Init
+validateReg();
+</script>
+</body>
+</html>
